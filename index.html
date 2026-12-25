@@ -3,956 +3,604 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jagat × Noor | Our Christmas World ❤️</title>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<title>Jagat × Noor | Our Little Christmas Universe</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    overflow:hidden;
+    font-family:Georgia,serif;
+    background:#071525;
+    color:white;
 }
-
-body {
-    overflow: hidden;
-    background: #07101e;
-    font-family: Georgia, serif;
-    color: white;
+#scene{
+    position:fixed;
+    inset:0;
+    z-index:0;
 }
-
-#world {
-    position: fixed;
-    inset: 0;
+canvas{display:block}
+.overlay{
+    position:fixed;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
 }
-
-canvas {
-    display: block;
+#intro{
+    position:fixed;
+    inset:0;
+    z-index:10;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:25px;
+    background:linear-gradient(135deg,rgba(4,15,32,.94),rgba(13,35,57,.88));
 }
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 25px;
-    background: radial-gradient(circle, rgba(12,35,55,.35), rgba(2,7,17,.94));
-    transition: opacity 1.5s;
+#intro h1{
+    font-size:clamp(35px,7vw,75px);
+    color:#ffe9bd;
+    text-shadow:0 0 30px #ffcb82;
+    margin-bottom:15px;
 }
-
-.overlay h1 {
-    font-size: clamp(35px, 7vw, 75px);
-    color: #ffe7b0;
-    text-shadow: 0 0 30px #ffb75c;
-    margin-bottom: 15px;
+#intro p{
+    max-width:550px;
+    line-height:1.8;
+    color:#dceafa;
+    font-size:16px;
 }
-
-.overlay p {
-    font-size: 17px;
-    color: #e7e7ed;
-    line-height: 1.8;
-    max-width: 480px;
+button{
+    border:1px solid rgba(255,255,255,.5);
+    background:linear-gradient(135deg,#e9b96f,#a85d54);
+    color:white;
+    padding:15px 35px;
+    border-radius:40px;
+    font-size:17px;
+    margin-top:30px;
+    cursor:pointer;
+    box-shadow:0 0 30px rgba(255,190,120,.4);
 }
-
-button {
-    margin-top: 30px;
-    padding: 16px 38px;
-    border: 1px solid #f9d69b;
-    border-radius: 50px;
-    background: linear-gradient(135deg,#e8a95f,#8b2635);
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-    box-shadow: 0 0 30px #e8a95f66;
-    transition: .3s;
+button:hover{transform:scale(1.05)}
+#topTitle{
+    position:fixed;
+    top:22px;
+    width:100%;
+    text-align:center;
+    font-size:13px;
+    letter-spacing:4px;
+    color:#ffe8c1;
+    z-index:3;
+    text-shadow:0 2px 10px black;
 }
-
-button:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 45px #ffbd70;
+#dialogueBox{
+    position:fixed;
+    bottom:35px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(700px,92%);
+    padding:22px 25px;
+    background:rgba(5,18,35,.82);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    text-align:center;
+    z-index:5;
+    display:none;
+    box-shadow:0 10px 40px rgba(0,0,0,.3);
 }
-
-#dialogue {
-    position: fixed;
-    z-index: 3;
-    bottom: 8%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(90%, 650px);
-    padding: 22px 25px;
-    border: 1px solid #ffffff35;
-    border-radius: 18px;
-    background: rgba(5,15,30,.84);
-    backdrop-filter: blur(15px);
-    text-align: center;
-    display: none;
-    animation: appear .6s;
+#speaker{
+    color:#ffd99f;
+    font-size:13px;
+    letter-spacing:3px;
+    margin-bottom:10px;
+    text-transform:uppercase;
 }
-
-#speaker {
-    font-size: 14px;
-    color: #ffd28d;
-    margin-bottom: 9px;
-    letter-spacing: 2px;
+#dialogue{
+    font-size:clamp(17px,3vw,23px);
+    line-height:1.6;
 }
-
-#text {
-    font-size: clamp(16px, 3vw, 21px);
-    line-height: 1.6;
+#progress{
+    position:fixed;
+    bottom:0;
+    left:0;
+    height:4px;
+    width:0%;
+    background:#ffd38e;
+    z-index:8;
+    transition:width .3s;
 }
-
-#chapter {
-    position: fixed;
-    z-index: 3;
-    top: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: #ffe2b4;
-    text-align: center;
+#letter{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:7;
+    background:rgba(3,12,25,.87);
+    overflow:auto;
+    padding:25px 15px;
 }
-
-#progress {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    height: 3px;
-    width: 0;
-    background: #ffd38b;
-    z-index: 8;
+.letterCard{
+    max-width:650px;
+    margin:30px auto;
+    padding:35px 28px;
+    background:linear-gradient(145deg,#fff0d9,#f5d9b9);
+    color:#38251d;
+    border-radius:18px;
+    box-shadow:0 0 60px rgba(255,210,150,.2);
+    line-height:1.9;
+    font-size:16px;
+    white-space:pre-line;
 }
-
-#letter {
-    display: none;
-    position: fixed;
-    z-index: 7;
-    inset: 0;
-    background: rgba(2,5,15,.93);
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    overflow-y: auto;
+.letterCard h2{
+    text-align:center;
+    color:#9b4945;
+    margin-bottom:20px;
 }
-
-.letter-card {
-    width: min(100%, 520px);
-    padding: 35px 28px;
-    border-radius: 20px;
-    background: linear-gradient(145deg,#fff1df,#f3d8c0);
-    color: #53352d;
-    line-height: 1.9;
-    box-shadow: 0 0 70px #ffb76b44;
-    animation: appear 1s;
+#finalScreen{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9;
+    background:rgba(3,12,25,.75);
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:25px;
 }
-
-.letter-card h2 {
-    text-align: center;
-    color: #a33b48;
-    margin-bottom: 20px;
+#finalScreen h1{
+    font-size:clamp(35px,8vw,75px);
+    color:#ffe5b7;
+    text-shadow:0 0 35px #ffbb70;
+    margin-bottom:20px;
 }
-
-.letter-card p {
-    font-size: 15px;
-    white-space: pre-line;
+#finalScreen p{
+    line-height:1.8;
+    font-size:18px;
+    color:#fff0d9;
 }
-
-#ending {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9;
-    background: radial-gradient(circle,#1b344b,#030813);
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 20px;
+#mute{
+    position:fixed;
+    top:55px;
+    right:15px;
+    z-index:6;
+    padding:9px 15px;
+    margin:0;
+    font-size:13px;
+    background:rgba(10,25,40,.7);
 }
-
-#ending h1 {
-    font-size: clamp(35px,8vw,75px);
-    color: #ffe3ac;
-    text-shadow: 0 0 35px #ffb65a;
-}
-
-#ending p {
-    margin-top: 20px;
-    font-size: 17px;
-    line-height: 1.8;
-}
-
-@keyframes appear {
-    from {opacity:0; transform:translateY(20px);}
-    to {opacity:1; transform:translateY(0);}
-}
-
-@media(max-width:600px) {
-    #dialogue {
-        bottom: 6%;
-        padding: 17px;
-    }
-
-    .letter-card {
-        padding: 25px 20px;
-    }
+@media(max-width:600px){
+    #dialogueBox{bottom:20px;padding:17px}
+    .letterCard{padding:25px 20px;font-size:15px}
 }
 </style>
 </head>
 
 <body>
 
-<div id="world"></div>
+<div id="scene"></div>
 
-<div class="overlay" id="intro">
-    <h1>🎄 Our Christmas World</h1>
+<div id="intro">
+    <h1>Our Little Christmas Universe</h1>
     <p>
-        A little Christmas surprise for someone very special...
+        Somewhere in a little snowy world, two people are about to celebrate
+        a Christmas that is a little more special than usual. ❤️
         <br><br>
-        A magical world, two characters and one beautiful story.
-        <br><br>
-        Made with love by Jagat ❤️
+        A tiny surprise, made just for Noor.
     </p>
-    <button onclick="startStory()">ENTER OUR WORLD ✨</button>
+    <button onclick="startStory()">Enter Our Christmas World ✨</button>
 </div>
 
-<div id="chapter">A CHRISTMAS STORY · JAGAT × NOOR</div>
+<div id="topTitle">JAGAT × NOOR · A CHRISTMAS STORY</div>
+<button id="mute" onclick="toggleMute()">🔊 Sound On</button>
 
-<div id="dialogue">
-    <div id="speaker"></div>
-    <div id="text"></div>
+<div id="dialogueBox">
+    <div id="speaker">JAGAT</div>
+    <div id="dialogue"></div>
 </div>
 
 <div id="progress"></div>
 
 <div id="letter">
-    <div class="letter-card">
-        <h2>Dear Noor ❤️</h2>
-        <p id="letterText"></p>
+    <div class="letterCard">
+        <h2>A Little Christmas Letter ❤️</h2>
+        <div id="letterText"></div>
     </div>
 </div>
 
-<div id="ending">
-    <h1>MERRY CHRISTMAS, NOOR ❤️</h1>
+<div id="finalScreen">
+    <h1>Merry Christmas, Noor ❤️</h1>
     <p>
         A little world, a little magic,<br>
         and a story made for two.
         <br><br>
-        Forever your Jagat. 🎄
+        Made with lots of love by Jagat. ❤️
     </p>
+    <button onclick="location.reload()">Watch Again ✨</button>
 </div>
 
-<script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-// ======================================
-// THREE JS WORLD
-// ======================================
+<script>
+/* ---------------- SCENE SETUP ---------------- */
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x07182c);
-scene.fog = new THREE.FogExp2(0x07182c, 0.018);
+scene.background = new THREE.Color(0x102b45);
+scene.fog = new THREE.FogExp2(0x102b45,0.012);
 
 const camera = new THREE.PerspectiveCamera(
-    55, window.innerWidth/window.innerHeight, 0.1, 1000
+    60,window.innerWidth/window.innerHeight,.1,1000
 );
+camera.position.set(0,5,17);
 
-camera.position.set(0,5,15);
-
-const renderer = new THREE.WebGLRenderer({
-    antialias:true,
-    alpha:false
-});
-
+const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.7));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.getElementById("scene").appendChild(renderer.domElement);
 
-renderer.outputEncoding = THREE.sRGBEncoding;
+const ambient=new THREE.AmbientLight(0xb9d9ff,.8);
+scene.add(ambient);
 
-document.getElementById("world").appendChild(renderer.domElement);
+const moonLight=new THREE.DirectionalLight(0xffe8c6,1.4);
+moonLight.position.set(-8,15,8);
+moonLight.castShadow=true;
+scene.add(moonLight);
 
-// LIGHTS
-
-scene.add(new THREE.AmbientLight(0xb9d8ff,0.65));
-
-const moon = new THREE.DirectionalLight(0xd5e8ff,1.2);
-moon.position.set(-5,12,8);
-moon.castShadow = true;
-scene.add(moon);
-
-const warmLight = new THREE.PointLight(0xffbd75,2,35);
-warmLight.position.set(0,5,0);
+const warmLight=new THREE.PointLight(0xffb76d,2,45);
+warmLight.position.set(0,6,2);
 scene.add(warmLight);
 
-// GROUND
+/* ---------------- MATERIALS ---------------- */
 
-const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(300,300),
-    new THREE.MeshStandardMaterial({
-        color:0xe5efff,
-        roughness:0.9
-    })
+const snowMat=new THREE.MeshStandardMaterial({color:0xe8f3ff});
+const darkMat=new THREE.MeshStandardMaterial({color:0x163c35});
+const brownMat=new THREE.MeshStandardMaterial({color:0x66402e});
+const goldMat=new THREE.MeshStandardMaterial({
+    color:0xffd47a,emissive:0x8a4d12,emissiveIntensity:.5
+});
+
+/* ---------------- GROUND ---------------- */
+
+const ground=new THREE.Mesh(
+    new THREE.PlaneGeometry(200,200),
+    new THREE.MeshStandardMaterial({color:0xdceaff})
 );
-
 ground.rotation.x=-Math.PI/2;
-ground.position.y=-0.05;
+ground.position.y=-.2;
 ground.receiveShadow=true;
 scene.add(ground);
 
-// ======================================
-// MATERIALS
-// ======================================
+/* ---------------- SNOWFALL ---------------- */
 
-const snowMat = new THREE.MeshStandardMaterial({color:0xf1f5ff});
-const skinMat = new THREE.MeshStandardMaterial({color:0xe2ae8b});
-const darkMat = new THREE.MeshStandardMaterial({color:0x202c40});
-const redMat = new THREE.MeshStandardMaterial({color:0x9e263b});
-const hairMat = new THREE.MeshStandardMaterial({color:0x211914});
-const goldMat = new THREE.MeshStandardMaterial({color:0xffd27c});
-const greenMat = new THREE.MeshStandardMaterial({color:0x124a35});
-
-// ======================================
-// SNOW PARTICLES
-// ======================================
-
-const snowCount = 3500;
-const snowGeo = new THREE.BufferGeometry();
-
-const snowPositions = new Float32Array(snowCount*3);
-const snowSpeeds = [];
+const snowCount=2200;
+const snowPositions=[];
 
 for(let i=0;i<snowCount;i++){
-    snowPositions[i*3]=(Math.random()-.5)*100;
-    snowPositions[i*3+1]=Math.random()*45;
-    snowPositions[i*3+2]=(Math.random()-.5)*100;
-    snowSpeeds.push(.02+Math.random()*.06);
+    snowPositions.push(
+        (Math.random()-.5)*90,
+        Math.random()*35,
+        (Math.random()-.5)*70
+    );
 }
 
-snowGeo.setAttribute(
-    'position',
-    new THREE.BufferAttribute(snowPositions,3)
+const snowGeometry=new THREE.BufferGeometry();
+snowGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(snowPositions,3)
 );
 
-const snow = new THREE.Points(
-    snowGeo,
+const snowPoints=new THREE.Points(
+    snowGeometry,
     new THREE.PointsMaterial({
-        color:0xffffff,
-        size:.13,
-        transparent:true,
-        opacity:.9
+        color:0xffffff,size:.12,transparent:true,opacity:.9
     })
 );
+scene.add(snowPoints);
 
-scene.add(snow);
-
-// ======================================
-// CHRISTMAS TREES
-// ======================================
+/* ---------------- CHRISTMAS TREES ---------------- */
 
 function createTree(x,z,size=1){
+    const group=new THREE.Group();
 
-    const tree = new THREE.Group();
-
-    const trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(.12,.2,1.2,8),
-        new THREE.MeshStandardMaterial({color:0x68452d})
+    const trunk=new THREE.Mesh(
+        new THREE.CylinderGeometry(.18,.28,1,8),
+        brownMat
     );
+    trunk.position.y=.5;
+    group.add(trunk);
 
-    trunk.position.y=.6;
-    tree.add(trunk);
-
-    for(let i=0;i<3;i++){
-
-        const layer = new THREE.Mesh(
-            new THREE.ConeGeometry(1.5-i*.25,2.3,9),
-            new THREE.MeshStandardMaterial({color:0x10503b})
-        );
-
-        layer.position.y=1.5+i*1.3;
-        tree.add(layer);
-    }
-
-    for(let i=0;i<12;i++){
-
-        const light = new THREE.Mesh(
-            new THREE.SphereGeometry(.09,8,8),
+    for(let i=0;i<4;i++){
+        const cone=new THREE.Mesh(
+            new THREE.ConeGeometry(1.25-i*.17,2.1,9),
             new THREE.MeshStandardMaterial({
-                color:i%2?0xffd36b:0xff657a,
-                emissive:i%2?0xffa52c:0xff203b,
-                emissiveIntensity:1.5
+                color:i%2?0x145b48:0x0d493a
             })
         );
-
-        const angle=i*2.4;
-        light.position.set(
-            Math.cos(angle)*(.6+Math.random()*.5),
-            1.5+Math.random()*3.5,
-            Math.sin(angle)*(.6+Math.random()*.5)
-        );
-
-        tree.add(light);
+        cone.position.y=1.4+i*1.1;
+        group.add(cone);
     }
 
-    const star = new THREE.Mesh(
-        new THREE.OctahedronGeometry(.35),
-        new THREE.MeshStandardMaterial({
-            color:0xffdf8b,
-            emissive:0xffb52d,
-            emissiveIntensity:2
-        })
+    const star=new THREE.Mesh(
+        new THREE.SphereGeometry(.22,12,12),
+        goldMat
     );
+    star.position.y=5.7;
+    group.add(star);
 
-    star.position.y=5.1;
-    tree.add(star);
-
-    tree.scale.setScalar(size);
-    tree.position.set(x,0,z);
-
-    scene.add(tree);
-    return tree;
-}
-
-createTree(0,-5,1.4);
-
-for(let i=0;i<22;i++){
-    const x=(Math.random()-.5)*35;
-    const z=-8-Math.random()*35;
-    if(Math.abs(x)>3) createTree(x,z,.6+Math.random()*.7);
-}
-
-// ======================================
-// CHRISTMAS HOUSE
-// ======================================
-
-const house = new THREE.Group();
-
-const houseBody = new THREE.Mesh(
-    new THREE.BoxGeometry(6,4,5),
-    new THREE.MeshStandardMaterial({color:0x8a4e43})
-);
-
-houseBody.position.y=2;
-house.add(houseBody);
-
-const roof = new THREE.Mesh(
-    new THREE.ConeGeometry(4.5,3,4),
-    new THREE.MeshStandardMaterial({color:0x29394a})
-);
-
-roof.position.y=5;
-roof.rotation.y=Math.PI/4;
-house.add(roof);
-
-const door = new THREE.Mesh(
-    new THREE.BoxGeometry(1.2,2.3,.2),
-    new THREE.MeshStandardMaterial({color:0x542e27})
-);
-
-door.position.set(0,1.15,2.55);
-house.add(door);
-
-const windowMat = new THREE.MeshStandardMaterial({
-    color:0xffcf82,
-    emissive:0xffa13b,
-    emissiveIntensity:1.3
-});
-
-for(let x of [-1.9,1.9]){
-    const window = new THREE.Mesh(
-        new THREE.BoxGeometry(1.1,1.2,.15),
-        windowMat
-    );
-
-    window.position.set(x,2.7,2.55);
-    house.add(window);
-}
-
-house.position.set(-10,0,-15);
-scene.add(house);
-
-// ======================================
-// CHARACTERS
-// ======================================
-
-function createCharacter(isGirl){
-
-    const group = new THREE.Group();
-
-    const outfit = isGirl ? redMat : darkMat;
-
-    // Body
-
-    const body = new THREE.Mesh(
-        new THREE.CapsuleGeometry(.65,.9,5,12),
-        outfit
-    );
-
-    body.position.y=1.55;
-    body.castShadow=true;
-    group.add(body);
-
-    // Head
-
-    const head = new THREE.Mesh(
-        new THREE.SphereGeometry(.48,24,24),
-        skinMat
-    );
-
-    head.position.y=2.65;
-    head.castShadow=true;
-    group.add(head);
-
-    // Hair
-
-    const hair = new THREE.Mesh(
-        new THREE.SphereGeometry(.5,20,20),
-        hairMat
-    );
-
-    hair.scale.set(1,1,.85);
-    hair.position.set(0,2.92,-.04);
-    group.add(hair);
-
-    // Eyes
-
-    for(let x of [-.16,.16]){
-
-        const eye = new THREE.Mesh(
-            new THREE.SphereGeometry(.045,10,10),
-            new THREE.MeshBasicMaterial({color:0x201713})
+    for(let i=0;i<18;i++){
+        const ball=new THREE.Mesh(
+            new THREE.SphereGeometry(.09,8,8),
+            new THREE.MeshStandardMaterial({
+                color:[0xffd47a,0xd94c50,0x5b9bda][i%3],
+                emissive:0x332211
+            })
         );
-
-        eye.position.set(x,2.68,.435);
-        group.add(eye);
+        const a=Math.random()*Math.PI*2;
+        const h=.8+Math.random()*4.2;
+        ball.position.set(
+            Math.cos(a)*(1.2-h*.12),
+            h,
+            Math.sin(a)*(1.2-h*.12)
+        );
+        group.add(ball);
     }
 
-    // Arms
-
-    const arms=[];
-
-    for(let x of [-.85,.85]){
-
-        const arm = new THREE.Mesh(
-            new THREE.CapsuleGeometry(.17,.8,4,8),
-            outfit
-        );
-
-        arm.position.set(x,1.65,0);
-        arm.rotation.z=x*.3;
-        group.add(arm);
-        arms.push(arm);
-    }
-
-    // Legs
-
-    const legs=[];
-
-    for(let x of [-.3,.3]){
-
-        const leg = new THREE.Mesh(
-            new THREE.CapsuleGeometry(.22,.8,4,8),
-            darkMat
-        );
-
-        leg.position.set(x,.48,0);
-        group.add(leg);
-        legs.push(leg);
-    }
-
-    // Shoes
-
-    for(let x of [-.3,.3]){
-
-        const shoe = new THREE.Mesh(
-            new THREE.BoxGeometry(.42,.2,.65),
-            new THREE.MeshStandardMaterial({color:0x201b1a})
-        );
-
-        shoe.position.set(x,.1,.13);
-        group.add(shoe);
-    }
-
-    group.userData={
-        arms,
-        legs,
-        head
-    };
-
+    group.scale.setScalar(size);
+    group.position.set(x,0,z);
     scene.add(group);
-
     return group;
 }
 
-const jagat=createCharacter(false);
-const noor=createCharacter(true);
+createTree(-8,-5,1.2);
+createTree(8,-5,1.3);
+createTree(-12,2,.9);
+createTree(12,2,.9);
+createTree(0,-12,1.5);
+
+/* ---------------- LIGHTS ---------------- */
+
+function createLights(){
+    for(let i=0;i<30;i++){
+        const light=new THREE.Mesh(
+            new THREE.SphereGeometry(.12,8,8),
+            new THREE.MeshBasicMaterial({
+                color:[0xffd68a,0xff8b8b,0x8ccfff][i%3]
+            })
+        );
+        light.position.set(
+            (Math.random()-.5)*22,
+            2+Math.random()*5,
+            -7-Math.random()*10
+        );
+        scene.add(light);
+    }
+}
+createLights();
+
+/* ---------------- CHRISTMAS HOUSE ---------------- */
+
+const house=new THREE.Group();
+
+const houseBody=new THREE.Mesh(
+    new THREE.BoxGeometry(5,3.4,4),
+    new THREE.MeshStandardMaterial({color:0x8b5140})
+);
+houseBody.position.y=1.7;
+house.add(houseBody);
+
+const roof=new THREE.Mesh(
+    new THREE.ConeGeometry(3.9,2.5,4),
+    new THREE.MeshStandardMaterial({color:0x263d56})
+);
+roof.position.y=4.5;
+roof.rotation.y=Math.PI/4;
+roof.scale.z=.8;
+house.add(roof);
+
+const door=new THREE.Mesh(
+    new THREE.BoxGeometry(.9,1.9,.15),
+    new THREE.MeshStandardMaterial({color:0x43271e})
+);
+door.position.set(0,.95,2.08);
+house.add(door);
+
+for(let x of [-1.5,1.5]){
+    const window=new THREE.Mesh(
+        new THREE.BoxGeometry(.8,.8,.1),
+        new THREE.MeshBasicMaterial({color:0xffc875})
+    );
+    window.position.set(x,2.2,2.06);
+    house.add(window);
+}
+house.position.set(0,0,-13);
+scene.add(house);
+
+/* ---------------- CHARACTERS ---------------- */
+
+function createCharacter(color,hairColor){
+    const group=new THREE.Group();
+
+    const skin=new THREE.MeshStandardMaterial({color:0xe8b58f});
+    const clothes=new THREE.MeshStandardMaterial({color});
+    const hair=new THREE.MeshStandardMaterial({color:hairColor});
+
+    const body=new THREE.Mesh(
+        new THREE.CapsuleGeometry(.48,.9,5,10),
+        clothes
+    );
+    body.position.y=1.55;
+    group.add(body);
+
+    const head=new THREE.Mesh(
+        new THREE.SphereGeometry(.48,24,24),
+        skin
+    );
+    head.position.y=2.55;
+    group.add(head);
+
+    const hairCap=new THREE.Mesh(
+        new THREE.SphereGeometry(.49,20,16,0,Math.PI*2,0,Math.PI*.55),
+        hair
+    );
+    hairCap.position.y=2.7;
+    group.add(hairCap);
+
+    const eyeMat=new THREE.MeshBasicMaterial({color:0x201711});
+
+    for(let x of [-.17,.17]){
+        const eye=new THREE.Mesh(
+            new THREE.SphereGeometry(.045,8,8),eyeMat
+        );
+        eye.position.set(x,2.58,.42);
+        group.add(eye);
+    }
+
+    const nose=new THREE.Mesh(
+        new THREE.SphereGeometry(.06,8,8),skin
+    );
+    nose.position.set(0,2.43,.45);
+    group.add(nose);
+
+    for(let side of [-1,1]){
+        const arm=new THREE.Mesh(
+            new THREE.CapsuleGeometry(.13,.65,4,8),
+            clothes
+        );
+        arm.position.set(side*.59,1.65,0);
+        arm.rotation.z=side*.25;
+        group.add(arm);
+
+        const leg=new THREE.Mesh(
+            new THREE.CapsuleGeometry(.16,.65,4,8),
+            new THREE.MeshStandardMaterial({color:0x26354c})
+        );
+        leg.position.set(side*.23,.48,0);
+        group.add(leg);
+    }
+
+    const scarf=new THREE.Mesh(
+        new THREE.BoxGeometry(.8,.16,.15),
+        new THREE.MeshStandardMaterial({color:0xf0c16b})
+    );
+    scarf.position.y=2.05;
+    group.add(scarf);
+
+    group.traverse(o=>{
+        if(o.isMesh){o.castShadow=true;o.receiveShadow=true}
+    });
+
+    scene.add(group);
+    return group;
+}
+
+const jagat=createCharacter(0x274e78,0x34251e);
+const noor=createCharacter(0x9b455d,0x241a19);
 
 jagat.position.set(-2,0,3);
 noor.position.set(2,0,3);
+noor.visible=false;
 
-// ======================================
-// ANIMATION
-// ======================================
+/* ---------------- SNOWMAN ---------------- */
 
-function walk(character,time){
+const snowman=new THREE.Group();
 
-    const data=character.userData;
-
-    data.legs[0].rotation.x=Math.sin(time*5)*.45;
-    data.legs[1].rotation.x=-Math.sin(time*5)*.45;
-
-    data.arms[0].rotation.x=-Math.sin(time*5)*.35;
-    data.arms[1].rotation.x=Math.sin(time*5)*.35;
+for(let i=0;i<3;i++){
+    const ball=new THREE.Mesh(
+        new THREE.SphereGeometry(.65-i*.15,20,20),
+        snowMat
+    );
+    ball.position.y=.65+i*.85;
+    snowman.add(ball);
 }
-
-function idle(character,time){
-
-    character.position.y=Math.sin(time*2)*.035;
-
-    character.userData.head.rotation.y=
-        Math.sin(time*1.5)*.04;
-}
-
-// ======================================
-// CHRISTMAS GIFT
-// ======================================
-
-const gift = new THREE.Group();
-
-const giftBox = new THREE.Mesh(
-    new THREE.BoxGeometry(1,1,1),
-    new THREE.MeshStandardMaterial({color:0xb52e43})
+const hat=new THREE.Mesh(
+    new THREE.CylinderGeometry(.3,.3,.35,12),
+    new THREE.MeshStandardMaterial({color:0x202d45})
 );
+hat.position.y=3;
+snowman.add(hat);
 
+snowman.position.set(5,0,-1);
+snowman.visible=false;
+scene.add(snowman);
+
+/* ---------------- GIFT ---------------- */
+
+const gift=new THREE.Group();
+const giftBox=new THREE.Mesh(
+    new THREE.BoxGeometry(1.2,1,1),
+    new THREE.MeshStandardMaterial({color:0xb7354d})
+);
 gift.add(giftBox);
 
-const ribbon = new THREE.Mesh(
-    new THREE.BoxGeometry(1.05,.12,1.05),
+const ribbon=new THREE.Mesh(
+    new THREE.BoxGeometry(.2,1.05,1.03),
     goldMat
 );
-
-ribbon.position.y=.1;
 gift.add(ribbon);
 
-gift.position.set(0,.55,-4);
-gift.visible=false;
+const ribbon2=new THREE.Mesh(
+    new THREE.BoxGeometry(1.22,1.05,.2),
+    goldMat
+);
+gift.add(ribbon2);
 
+gift.position.set(0,.5,3);
+gift.visible=false;
 scene.add(gift);
 
-// ======================================
-// AUDIO
-// ======================================
+/* ---------------- SPEECH ---------------- */
 
-let musicContext;
+let muted=false;
+let currentSpeaker="";
 
-function startMusic(){
+function speak(name,text){
+    document.getElementById("speaker").innerText=name;
+    document.getElementById("dialogue").innerText=text;
+    document.getElementById("dialogueBox").style.display="block";
 
-    musicContext=new (window.AudioContext || window.webkitAudioContext)();
+    if(muted || !("speechSynthesis" in window))return;
 
-    const notes=[261.63,329.63,392,329.63,293.66,349.23];
+    speechSynthesis.cancel();
 
-    let index=0;
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="en-IN";
+    utterance.rate=.91;
+    utterance.pitch=name==="NOOR"?1.13:.95;
+    utterance.volume=1;
 
-    function playNote(){
+    const voices=speechSynthesis.getVoices();
+    const indian=voices.find(v=>
+        v.lang.toLowerCase().includes("en-in")
+    );
 
-        if(!musicContext || musicContext.state!=="running")return;
+    if(indian)utterance.voice=indian;
 
-        const osc=musicContext.createOscillator();
-        const gain=musicContext.createGain();
-
-        osc.type="sine";
-        osc.frequency.value=notes[index%notes.length];
-
-        gain.gain.setValueAtTime(.0001,musicContext.currentTime);
-        gain.gain.exponentialRampToValueAtTime(.045,musicContext.currentTime+.2);
-        gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+1.1);
-
-        osc.connect(gain);
-        gain.connect(musicContext.destination);
-
-        osc.start();
-        osc.stop(musicContext.currentTime+1.2);
-
-        index++;
-        setTimeout(playNote,700);
-    }
-
-    playNote();
+    speechSynthesis.speak(utterance);
 }
 
-// ======================================
-// DIALOGUE SYSTEM
-// ======================================
-
-const dialogues=[
-    ["JAGAT","Wowww! Yaar, Christmas ki night kitni beautiful hai! Har taraf lights hi lights... bas ek cheez missing hai."],
-    ["JAGAT","Ab madam Noor aa jaayein toh Christmas complete ho jaaye! 😂"],
-
-    ["NOOR","Excuse meee! Kisko itni besabri se wait karwa rahe ho? 😂"],
-    ["JAGAT","AREYYY! Noorrr! Tum aa gayi!"],
-    ["NOOR","Haan toh? Kya socha tha, tum akele Christmas manaoge? 😂"],
-    ["JAGAT","Nahi madam! Aapke bina toh Christmas bhi normal day lagta!"],
-    ["NOOR","Hahaha! Achha ji, itni tareef? Kuch kaam toh nahi hai na tumhe? 😂"],
-
-    ["NOOR","Jagattt! Dekho dekho! Kitni saari snow hai!"],
-    ["JAGAT","Haan toh? Ab kya plan hai madam ka?"],
-    ["NOOR","Snowman banayenge! Come on!"],
-    ["JAGAT","Iska naam kya rakhein?"],
-    ["NOOR","Hmmm... Snowy!"],
-    ["JAGAT","Perfect! Bas ab isko tumhari tarah thoda gusse wala bana dete hain! 😂"],
-    ["NOOR","JAGATTT! 😭😂"],
-
-    ["NOOR","Jagat! Mujhe woh wali shop dekhni hai!"],
-    ["JAGAT","Ek minute madam, abhi toh hum aaye hain!"],
-    ["NOOR","Toh? Christmas hai! Shopping toh banti hai!"],
-    ["JAGAT","Hahaha! Mujhe pehle se pata tha ki tumhara Christmas shopping ke bina complete nahi hone wala!"],
-
-    ["NOOR","OMG Jagattt! Yeh house kitna pyara hai!"],
-    ["JAGAT","Pasand aaya?"],
-    ["NOOR","Bahuttt! Yahan rehne ka mann kar raha hai!"],
-    ["JAGAT","Toh phir aaj ki Christmas yahin celebrate karte hain!"],
-    ["NOOR","Done! Lekin pehle hot chocolate!"],
-    ["JAGAT","Ji madam! Aapka order sir aankhon par! 😂"]
-];
-
-// ======================================
-// STORY TIMELINE
-// ======================================
-
-let storyStarted=false;
-let currentDialogue=0;
-let storyTime=0;
-let dialogueTimer=0;
-let lastTime=0;
-
-const speaker=document.getElementById("speaker");
-const text=document.getElementById("text");
-const dialogueBox=document.getElementById("dialogue");
-
-function showDialogue(){
-
-    if(currentDialogue>=dialogues.length)return;
-
-    const item=dialogues[currentDialogue];
-
-    speaker.textContent=item[0];
-    text.textContent=item[1];
-
-    dialogueBox.style.display="block";
-
-    // Voice narration using device speech synthesis
-
-    if("speechSynthesis" in window){
-
-        speechSynthesis.cancel();
-
-        const utterance=new SpeechSynthesisUtterance(item[1]);
-
-        utterance.lang="hi-IN";
-        utterance.rate=.92;
-        utterance.pitch=item[0]==="NOOR"?1.15:.95;
-        utterance.volume=.85;
-
-        speechSynthesis.speak(utterance);
-
-    }
-
-    currentDialogue++;
+function toggleMute(){
+    muted=!muted;
+    document.getElementById("mute").innerText=
+        muted?"🔇 Sound Off":"🔊 Sound On";
+    if(muted)speechSynthesis.cancel();
 }
 
-function startStory(){
+/* ---------------- CAMERA ---------------- */
 
-    if(storyStarted)return;
+let targetCamera=new THREE.Vector3(0,5,17);
+let targetLook=new THREE.Vector3(0,2,0);
 
-    storyStarted=true;
-
-    startMusic();
-
-    const intro=document.getElementById("intro");
-    intro.style.opacity=0;
-
-    setTimeout(()=>{
-        intro.style.display="none";
-        dialogueBox.style.display="block";
-        showDialogue();
-    },1300);
-
-    storyTime=0;
+function moveCamera(pos,look){
+    targetCamera.copy(pos);
+    targetLook.copy(look);
 }
 
-// ======================================
-// SCENE TRANSITIONS
-// ======================================
+/* ---------------- STORY ---------------- */
 
-let currentScene=0;
+const letterText=`And Noor, there's one more thing I really want to tell you...
 
-function updateStory(dt){
-
-    if(!storyStarted)return;
-
-    storyTime+=dt;
-
-    document.getElementById("progress").style.width=
-        Math.min(storyTime/240*100,100)+"%";
-
-    // Scene 1
-
-    if(storyTime<20){
-
-        currentScene=1;
-
-        camera.position.x=Math.sin(storyTime*.15)*2;
-        camera.position.z=15-storyTime*.25;
-        camera.lookAt(0,2,0);
-
-    }
-
-    // Scene 2
-
-    else if(storyTime<55){
-
-        currentScene=2;
-
-        jagat.position.x+=.002;
-        noor.position.x-=.002;
-
-        camera.position.lerp(
-            new THREE.Vector3(0,4,12),.025
-        );
-
-        camera.lookAt(0,1.8,2);
-    }
-
-    // Scene 3
-
-    else if(storyTime<90){
-
-        currentScene=3;
-
-        jagat.position.x=-1.5;
-        noor.position.x=1.5;
-
-        camera.position.lerp(
-            new THREE.Vector3(0,4,10),.025
-        );
-
-        camera.lookAt(0,1.5,2);
-    }
-
-    // Scene 4
-
-    else if(storyTime<120){
-
-        currentScene=4;
-
-        camera.position.lerp(
-            new THREE.Vector3(0,5,12),.025
-        );
-
-        camera.lookAt(0,2,-2);
-    }
-
-    // Scene 5
-
-    else if(storyTime<150){
-
-        currentScene=5;
-
-        camera.position.lerp(
-            new THREE.Vector3(-5,5,12),.025
-        );
-
-        camera.lookAt(-5,2,-12);
-    }
-
-    // Scene 6
-
-    else if(storyTime<195){
-
-        currentScene=6;
-
-        camera.position.lerp(
-            new THREE.Vector3(0,4,8),.025
-        );
-
-        camera.lookAt(0,2,2);
-
-    }
-
-    // Scene 7
-
-    else if(storyTime<220){
-
-        currentScene=7;
-
-        gift.visible=true;
-
-        gift.rotation.y+=.015;
-
-        gift.position.y=.6+Math.sin(storyTime*3)*.15;
-
-        camera.position.lerp(
-            new THREE.Vector3(0,3,7),.025
-        );
-
-        camera.lookAt(0,1,-4);
-    }
-
-    // Scene 8
-
-    else {
-
-        currentScene=8;
-
-        camera.position.lerp(
-            new THREE.Vector3(0,8,18),.012
-        );
-
-        camera.lookAt(0,2,0);
-    }
-
-    // Chapter title
-
-    const chapters=[
-        "A MAGICAL CHRISTMAS NIGHT",
-        "THE SURPRISE ARRIVAL",
-        "A LITTLE SNOW ADVENTURE",
-        "THE CHRISTMAS MARKET",
-        "OUR LITTLE CHRISTMAS HOUSE",
-        "A LITTLE HEART-TO-HEART",
-        "THE SECRET CHRISTMAS GIFT",
-        "OUR CHRISTMAS FINALE"
-    ];
-
-    const chapterIndex=Math.min(currentScene-1,7);
-
-    document.getElementById("chapter").textContent=
-        chapters[chapterIndex] || "OUR CHRISTMAS WORLD";
-
-    // Dialogue timing
-
-    dialogueTimer+=dt;
-
-    if(dialogueTimer>4.5 && currentDialogue<dialogues.length){
-
-        dialogueTimer=0;
-        showDialogue();
-    }
-
-    // Letter scene
-
-    if(storyTime>155 && !window.letterShown){
-
-        window.letterShown=true;
-
-        dialogueBox.style.display="none";
-
-        document.getElementById("letterText").textContent=
-`You are genuinely the best person I've met this year. ❤️
+You are genuinely the best person I've met this year. ❤️
 
 This year wasn't always beautiful. Bahut saari achhi cheezein hui, but kuch difficult moments bhi aaye. Lekin un sabke beech, you were there by my side. Thank you for always supporting me, understanding me, respecting me and making me feel that I matter.
 
@@ -962,113 +610,253 @@ I know we've never met in person, but I genuinely hope that if everything goes i
 
 Aur ek baat... life hamesha humare plans ke according nahi chalti. Pata nahi future mein kya hoga, hum saath rahenge ya nahi, but I want you to know that you'll always remain one of my favourite people. Hehe. ❤️
 
-I'm really grateful to have you in my life, Noor. I hope the coming year brings lots of happiness, success and beautiful moments for both of us. May we achieve our dreams, overcome every difficult day and make even more beautiful memories together.
+I'm really grateful to have you in my life, Noor. I hope the coming year brings lots of happiness, success and beautiful moments for both of us. May we achieve our dreams, overcome every difficult day and make even more beautiful memories together. I hope next year is kinder to both of us, and hopefully, we finally get to meet each other. Hehe!
 
-I hope next year is kinder to both of us, and hopefully, we finally get to meet each other. Hehe!
-
-Here's to a beautiful new year for both of us.
-
-Thank you for being you. I love you!
+Here's to a beautiful new year for both of us. Thank you for being you. I love you!
 
 Lots of love,
 Your Jagat. ❤️`;
 
-        document.getElementById("letter").style.display="flex";
+document.getElementById("letterText").innerText=letterText;
 
-        setTimeout(()=>{
-            document.getElementById("letter").style.display="none";
-        },18000);
+const scenes=[
+    {
+        time:0,
+        action:()=>{
+            noor.visible=false;
+            snowman.visible=false;
+            gift.visible=false;
+            jagat.position.set(-2,0,3);
+            moveCamera(new THREE.Vector3(0,6,20),new THREE.Vector3(0,2,0));
+        },
+        lines:[
+            ["JAGAT","Wowww! Yaar, Christmas ki night kitni beautiful hai! Har taraf lights hi lights... bas ek cheez missing hai. Ab madam Noor aa jaayein toh Christmas complete ho jaaye! 😂"]
+        ]
+    },
+    {
+        time:25,
+        action:()=>{
+            noor.visible=true;
+            noor.position.set(3,0,3);
+            moveCamera(new THREE.Vector3(0,4,12),new THREE.Vector3(0,2,2));
+        },
+        lines:[
+            ["NOOR","Excuse meee! Kisko itni besabri se wait karwa rahe ho? 😂"],
+            ["JAGAT","AREYYY! Noorrr! Tum aa gayi!"],
+            ["NOOR","Haan toh? Kya socha tha, tum akele Christmas manaoge? 😂"],
+            ["JAGAT","Nahi madam! Aapke bina toh Christmas bhi normal day lagta!"],
+            ["NOOR","Hahaha! Achha ji, itni tareef? Kuch kaam toh nahi hai na tumhe? 😂"]
+        ]
+    },
+    {
+        time:55,
+        action:()=>{
+            jagat.position.set(-2,0,1);
+            noor.position.set(1,0,1);
+            snowman.visible=true;
+            moveCamera(new THREE.Vector3(7,5,12),new THREE.Vector3(2,1,0));
+        },
+        lines:[
+            ["NOOR","Jagattt! Dekho dekho! Kitni saari snow hai!"],
+            ["JAGAT","Haan toh? Ab kya plan hai madam ka?"],
+            ["NOOR","Snowman banayenge! Come on!"],
+            ["JAGAT","Iska naam kya rakhein?"],
+            ["NOOR","Hmmm... Snowy!"],
+            ["JAGAT","Perfect! Bas ab isko tumhari tarah thoda gusse wala bana dete hain! 😂"],
+            ["NOOR","JAGATTT! 😭😂"]
+        ]
+    },
+    {
+        time:85,
+        action:()=>{
+            moveCamera(new THREE.Vector3(-10,6,14),new THREE.Vector3(0,2,-5));
+        },
+        lines:[
+            ["NOOR","Jagat! Mujhe woh wali shop dekhni hai!"],
+            ["JAGAT","Ek minute madam, abhi toh hum aaye hain!"],
+            ["NOOR","Toh? Christmas hai! Shopping toh banti hai!"],
+            ["JAGAT","Hahaha! Mujhe pehle se pata tha ki tumhara Christmas shopping ke bina complete nahi hone wala!"]
+        ]
+    },
+    {
+        time:115,
+        action:()=>{
+            moveCamera(new THREE.Vector3(0,5,5),new THREE.Vector3(0,2,-12));
+            jagat.position.set(-1,0,-8);
+            noor.position.set(1,0,-8);
+        },
+        lines:[
+            ["NOOR","OMG Jagattt! Yeh house kitna pyara hai!"],
+            ["JAGAT","Pasand aaya?"],
+            ["NOOR","Bahuttt! Yahan rehne ka mann kar raha hai!"],
+            ["JAGAT","Toh phir aaj ki Christmas yahin celebrate karte hain!"],
+            ["NOOR","Done! Lekin pehle hot chocolate!"],
+            ["JAGAT","Ji madam! Aapka order sir aankhon par! 😂"]
+        ]
+    },
+    {
+        time:145,
+        action:()=>{
+            moveCamera(new THREE.Vector3(0,4,9),new THREE.Vector3(0,2,-5));
+            jagat.position.set(-1,0,-4);
+            noor.position.set(1,0,-4);
+        },
+        lines:[
+            ["JAGAT","And Noor, there's one more thing I really want to tell you..."]
+        ]
+    },
+    {
+        time:195,
+        action:()=>{
+            gift.visible=true;
+            gift.position.set(0,.5,-3);
+            moveCamera(new THREE.Vector3(0,4,9),new THREE.Vector3(0,2,-3));
+        },
+        lines:[
+            ["NOOR","Jagattt! Yeh kya hai? Mere liye gift?"],
+            ["JAGAT","Haan madam! Open karke dekho!"],
+            ["NOOR","Awww! Yeh toh kitna cute hai!"],
+            ["JAGAT","Pasand aaya?"],
+            ["NOOR","Bahuttt! Thank you Jagat! ❤️"],
+            ["JAGAT","Bas tumhari smile bani rahe, gift successful! Hehe!"]
+        ]
+    },
+    {
+        time:220,
+        action:()=>{
+            gift.visible=false;
+            moveCamera(new THREE.Vector3(0,8,19),new THREE.Vector3(0,2,0));
+        },
+        lines:[
+            ["NOOR","Merry Christmas, Jagattt! ❤️"],
+            ["JAGAT","Merry Christmas, Noor! And advance Happy New Year!"],
+            ["NOOR","Same to you! I hope next year is amazing for both of us!"],
+            ["JAGAT","It will be! Hopefully, with lots of happiness and new memories!"]
+        ]
     }
+];
 
-    // Ending
+let storyStarted=false;
+let storyTime=0;
+let lastScene=-1;
+let lineIndex=0;
+let lineTimer=0;
+let currentLines=[];
+let letterShown=false;
 
-    if(storyTime>225){
-
-        dialogueBox.style.display="none";
-        document.getElementById("ending").style.display="flex";
-
-        if("speechSynthesis" in window){
-            speechSynthesis.cancel();
-        }
-    }
-
+function startStory(){
+    if(storyStarted)return;
+    storyStarted=true;
+    document.getElementById("intro").style.display="none";
+    document.getElementById("dialogueBox").style.display="block";
+    storyTime=0;
+    startScene(0);
 }
 
-// ======================================
-// ANIMATION LOOP
-// ======================================
+function startScene(index){
+    lastScene=index;
+    const s=scenes[index];
+    if(s.action)s.action();
+    currentLines=s.lines;
+    lineIndex=0;
+    lineTimer=0;
+    showNextLine();
+}
+
+function showNextLine(){
+    if(lineIndex>=currentLines.length){
+        document.getElementById("dialogueBox").style.display="none";
+        return;
+    }
+
+    const line=currentLines[lineIndex];
+    speak(line[0],line[1]);
+
+    const estimated=Math.max(4.5,line[1].length*.075);
+    lineTimer=estimated;
+    lineIndex++;
+}
+
+/* ---------------- ANIMATION ---------------- */
 
 const clock=new THREE.Clock();
 
 function animate(){
-
     requestAnimationFrame(animate);
 
-    const dt=Math.min(clock.getDelta(),.05);
-    const time=clock.elapsedTime;
+    const delta=Math.min(clock.getDelta(),.05);
+    const elapsed=clock.elapsedTime;
 
-    // Snow animation
+    snowPoints.rotation.y+=delta*.015;
 
-    const positions=snow.geometry.attributes.position.array;
+    const positions=snowGeometry.attributes.position.array;
+    for(let i=1;i<positions.length;i+=3){
+        positions[i]-=delta*2;
+        if(positions[i]<0)positions[i]=35;
+    }
+    snowGeometry.attributes.position.needsUpdate=true;
 
-    for(let i=0;i<snowCount;i++){
+    jagat.position.y=Math.sin(elapsed*2)*.025;
+    noor.position.y=Math.sin(elapsed*2+1)*.025;
 
-        positions[i*3+1]-=snowSpeeds[i];
+    gift.rotation.y+=delta*.5;
+    gift.position.y=.5+Math.sin(elapsed*2)*.15;
 
-        positions[i*3]+=Math.sin(time+i)*.002;
+    warmLight.intensity=1.8+Math.sin(elapsed*2)*.25;
 
-        if(positions[i*3+1]<0){
-            positions[i*3+1]=40;
+    camera.position.lerp(targetCamera,.025);
+    camera.lookAt(targetLook);
+
+    if(storyStarted){
+        storyTime+=delta;
+        document.getElementById("progress").style.width=
+            Math.min(storyTime/240*100,100)+"%";
+
+        let sceneIndex=0;
+        for(let i=0;i<scenes.length;i++){
+            if(storyTime>=scenes[i].time)sceneIndex=i;
+        }
+
+        if(sceneIndex!==lastScene){
+            startScene(sceneIndex);
+        }
+
+        if(lineTimer>0){
+            lineTimer-=delta;
+            if(lineTimer<=0)showNextLine();
+        }
+
+        if(storyTime>=175 && storyTime<195 && !letterShown){
+            letterShown=true;
+            document.getElementById("letter").style.display="block";
+            document.getElementById("dialogueBox").style.display="none";
+        }
+
+        if(storyTime>=195){
+            document.getElementById("letter").style.display="none";
+            document.getElementById("dialogueBox").style.display="block";
+        }
+
+        if(storyTime>=240){
+            document.getElementById("dialogueBox").style.display="none";
+            document.getElementById("finalScreen").style.display="flex";
+            speechSynthesis.cancel();
         }
     }
-
-    snow.geometry.attributes.position.needsUpdate=true;
-
-    // Character idle
-
-    idle(jagat,time);
-    idle(noor,time);
-
-    // Character animation
-
-    if(storyStarted && storyTime<55){
-
-        walk(jagat,time);
-        walk(noor,time);
-    }
-
-    updateStory(dt);
-
-    // Tree star glow
-
-    warmLight.intensity=2+Math.sin(time*2)*.3;
 
     renderer.render(scene,camera);
 }
 
 animate();
 
-// ======================================
-// RESPONSIVE
-// ======================================
+/* ---------------- RESPONSIVE ---------------- */
 
 window.addEventListener("resize",()=>{
-
     camera.aspect=window.innerWidth/window.innerHeight;
     camera.updateProjectionMatrix();
-
-    renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
-    );
-
+    renderer.setSize(window.innerWidth,window.innerHeight);
 });
-
-// Initial camera
-
-camera.position.set(0,5,15);
-camera.lookAt(0,2,0);
-
 </script>
+
 </body>
 </html>
